@@ -1,0 +1,256 @@
+/* ============================= */
+/* Futuristic Purple Theme - Light Mode */
+/* ============================= */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #7F00FF, #E100FF);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.6s ease;
+}
+
+.chat-container {
+  width: 50%;
+  height: 90vh;
+  background-color: #ffffffcc;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(127, 0, 255, 0.4);
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(10px);
+  transition: all 0.5s ease;
+}
+
+/* Header */
+header {
+  background: linear-gradient(to right, #7F00FF, #E100FF);
+  color: white;
+  padding: 22px;
+  text-align: center;
+  font-size: 2.2rem;
+  font-weight: bold;
+  position: relative;
+  box-shadow: 0 0 15px rgba(255,255,255,0.3);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #fff, 0 0 20px #7F00FF; }
+  to   { text-shadow: 0 0 20px #E100FF, 0 0 40px #7F00FF; }
+}
+
+header p {
+  margin: 6px 0 0;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Toggle button */
+.toggle-btn {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  background: white;
+  color: #7F00FF;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.toggle-btn:hover {
+  background: #f1f1f1;
+}
+
+/* Chat area */
+.chat-box {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background: #fafafa88;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: background 0.4s ease;
+}
+
+/* Message rows */
+.message-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.message-row.user {
+  justify-content: flex-end;
+  text-align: right;
+}
+.message-row.bot {
+  justify-content: flex-start;
+}
+
+/* Avatars */
+.avatar {
+  font-size: 28px;
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(127,0,255,0.3);
+  flex-shrink: 0;
+}
+
+/* Message bubbles */
+.bubble {
+  padding: 16px 20px;
+  border-radius: 20px;
+  max-width: 80%;
+  word-wrap: break-word;
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 600;
+  transition: 0.4s;
+}
+
+.message-row.user .bubble {
+  background: linear-gradient(to right, #00c6ff, #0072ff);
+  color: white;
+  box-shadow: 0 0 12px rgba(0, 114, 255, 0.5);
+  animation: slideUp 0.5s ease;
+}
+.message-row.bot .bubble {
+  background: linear-gradient(to right, #ff758c, #ff7eb3);
+  color: white;
+  box-shadow: 0 0 12px rgba(255, 118, 163, 0.5);
+  animation: fadeIn 0.6s ease;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Typing dots */
+.typing-bubble {
+  display: flex;
+  gap: 5px;
+}
+.typing-bubble span {
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  animation: bounce 1s infinite;
+}
+.typing-bubble span:nth-child(2) { animation-delay: 0.2s; }
+.typing-bubble span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* Input area */
+.input-area {
+  display: flex;
+  padding: 14px;
+  background: #fff9;
+  border-top: 1px solid #ddd;
+}
+.input-area input {
+  flex: 1;
+  padding: 14px 18px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  outline: none;
+}
+.input-area button {
+  background: linear-gradient(to right, #7F00FF, #E100FF);
+  color: white;
+  border: none;
+  padding: 14px 20px;
+  margin-left: 8px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: 0.3s;
+}
+.input-area button:hover {
+  opacity: 0.8;
+}
+
+/* ============================= */
+/* Dark Mode */
+/* ============================= */
+body.dark {
+  background: linear-gradient(to right, #0f0c29, #302b63, #24243e);
+}
+body.dark .chat-container {
+  background-color: #111827cc;
+  color: #eee;
+}
+body.dark header {
+  background: linear-gradient(to right, #302b63, #0f0c29);
+}
+body.dark .chat-box {
+  background: #1f293799;
+}
+body.dark .message-row.user .bubble {
+  background: linear-gradient(to right, #2193b0, #6dd5ed);
+  box-shadow: 0 0 12px rgba(109,213,237,0.5);
+}
+body.dark .message-row.bot .bubble {
+  background: linear-gradient(to right, #ee9ca7, #ffdde1);
+  box-shadow: 0 0 12px rgba(255, 182, 193, 0.5);
+}
+body.dark .input-area {
+  background: #1e1e1ecc;
+}
+body.dark .input-area input {
+  background: #2a2a2a;
+  color: #f1f1f1;
+  border: 1px solid #555;
+}
+body.dark .toggle-btn {
+  background: #333;
+  color: #eee;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .chat-container {
+    width: 100%;
+    height: 100vh;
+    border-radius: 0;
+  }
+  .bubble {
+    max-width: 90%;
+    font-size: 16px;
+  }
+  .input-area {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .input-area button {
+    width: 100%;
+  }
+}
